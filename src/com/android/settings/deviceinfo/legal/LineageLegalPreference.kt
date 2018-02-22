@@ -15,6 +15,9 @@
  */
 package com.android.settings.deviceinfo.legal
 
+import com.android.settingslib.metadata.UI_ONLY_PREFERENCE
+import com.android.settingslib.metadata.preferencesapi.preconditions.PreconditionStability
+
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
@@ -34,6 +37,13 @@ class LineageLegalPreference(override val key: String, @StringRes val defaultTit
     private fun getLicenseUrl(): String = SystemProperties.get(PROPERTY_LINEAGE_LICENSE_URL)
 
     override fun getTitle(context: Context): CharSequence? = context.getText(defaultTitle)
+
+    override val purpose: Int
+        get() = defaultTitle
+
+    override val availabilityDescription = UI_ONLY_PREFERENCE
+
+    override fun getAvailabilityStability() = PreconditionStability.STABLE_UNTIL_APK_UPDATE
 
     override fun isAvailable(context: Context): Boolean {
         val url = getLicenseUrl()
