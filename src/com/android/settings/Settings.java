@@ -873,5 +873,6 @@ public class Settings extends SettingsActivity {
     public static class LunarisSettingsActivity extends SettingsActivity {}
 
     public static class DevRunningServicesActivity extends SettingsActivity { /* empty */ }
+
+    public static class SmartPixelsActivity extends SettingsActivity {}
 }
->>>>>>> ebee8a7f782 (Settings: Allow to quickly open Running Services from meminfo view)
