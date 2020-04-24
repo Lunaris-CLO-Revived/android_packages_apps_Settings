@@ -18,6 +18,7 @@ package com.android.settings.deviceinfo.firmwareversion;
 
 import android.content.Context;
 import android.os.SystemProperties;
+import android.text.TextUtils;
 
 import androidx.annotation.VisibleForTesting;
 
@@ -61,8 +62,14 @@ public class BasebandVersionPreferenceController extends BasePreferenceControlle
             }
         }
 // QTI_END: 2019-12-17: Android_UI: Settings: support CT chipset PA requirement
-        return SystemProperties.get(BASEBAND_PROPERTY,
+        String baseband = SystemProperties.get(BASEBAND_PROPERTY,
                 mContext.getString(R.string.device_info_default));
+        for (String str : baseband.split(",")) {
+            if (!TextUtils.isEmpty(str)) {
+                return str;
+            }
+        }
+        return baseband;
     }
 }
 // LINT.ThenChange(BasebandVersionPreference.kt)
