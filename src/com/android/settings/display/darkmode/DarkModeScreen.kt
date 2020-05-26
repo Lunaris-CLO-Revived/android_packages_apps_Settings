@@ -136,6 +136,7 @@ abstract class BaseDarkModeScreen(context: Context, val isUiOnly: Boolean) :
                     +StartTimePreference(uiModeManager, isUiOnly)
                     +EndTimePreference(uiModeManager, isUiOnly)
                 }
+            +DarkModeBlackThemePreference(context, darkModeStorage)
             +DarkModePendingLocationFooterPreference()
             +DarkModeExpandedFooterPreference()
             +DarkModeCustomModesFooterPreference()
