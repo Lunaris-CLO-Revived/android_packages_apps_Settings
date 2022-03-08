@@ -479,8 +479,7 @@ public class WifiTetherSettings extends RestrictedDashboardFragment
 // QTI_END: 2021-07-13: WLAN: Softap: Add support for Dual Band (2G+5G) configuration from UI
         mClientPrefController.updateConfig(configBuilder);
         configBuilder.setHiddenSsid(mHiddenSsidPrefController.isHiddenSsidEnabled());
-        configBuilder.setAutoShutdownEnabled(
-                mWifiTetherAutoOffPreferenceController.isEnabled());
+        mWifiTetherAutoOffPreferenceController.updateConfig(configBuilder);
         return configBuilder.build();
     }
 
@@ -498,6 +497,7 @@ public class WifiTetherSettings extends RestrictedDashboardFragment
                 .updateDisplay();
 // QTI_END: 2021-05-18: WLAN: Revert "Smart Router settings UI changes"
         use(WifiTetherHiddenSsidPreferenceController.class).updateDisplay();
+        use(WifiTetherAutoOffPreferenceController.class).updateDisplay();
     }
 
     @Override
