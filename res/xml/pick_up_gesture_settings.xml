@@ -34,4 +34,10 @@
         settings:keywords="@string/keywords_gesture"
         settings:controller="com.android.settings.gestures.PickupGesturePreferenceController" />
 
+    <org.lunaris.settings.preferences.SecureSettingSwitchPreference
+        android:key="doze_pick_up_gesture_vibrate"
+        android:title="@string/doze_gesture_vibrate_title"
+        android:summary="@string/doze_gesture_vibrate_summary"
+        android:defaultValue="false" />
+
 </PreferenceScreen>
