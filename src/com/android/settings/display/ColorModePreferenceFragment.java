@@ -234,7 +234,6 @@ public class ColorModePreferenceFragment extends RadioButtonPickerFragment {
     @Override
     public void updateCandidates() {
         super.updateCandidates();
-
         PreferenceScreen screen = getPreferenceScreen();
         getPreferenceManager().inflateFromResource(screen.getContext(), R.xml.color_mode_settings,
                 screen);
