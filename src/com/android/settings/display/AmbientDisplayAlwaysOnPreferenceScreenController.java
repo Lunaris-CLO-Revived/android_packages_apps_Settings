@@ -45,6 +45,9 @@ public class AmbientDisplayAlwaysOnPreferenceScreenController extends TogglePref
 
     @Override
     public int getAvailabilityStatus() {
+        if (AmbientDisplaySettingsController.isExternallyManaged(mContext)) {
+            return UNSUPPORTED_ON_DEVICE;
+        }
         return isAvailable(getConfig())
                 && !SystemProperties.getBoolean(PROP_AWARE_AVAILABLE, false) ?
                 AVAILABLE : UNSUPPORTED_ON_DEVICE;
