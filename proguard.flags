@@ -91,3 +91,6 @@
 
 # Keep AOSPA settings classes
 -keep public class co.aospa.settings.** { *; }
+
+# Locale Picker
+-keep class com.google.android.settings.**
