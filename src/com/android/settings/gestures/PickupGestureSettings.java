@@ -85,7 +85,13 @@ public class PickupGestureSettings extends DashboardFragment {
     }
 
     public static final BaseSearchIndexProvider SEARCH_INDEX_DATA_PROVIDER =
-            new BaseSearchIndexProvider(R.xml.pick_up_gesture_settings_doze);
-
+            new BaseSearchIndexProvider(R.xml.pick_up_gesture_settings_doze) {
+                @Override
+                protected boolean isPageSearchEnabled(Context context) {
+                    PickupGesturePreferenceController controller =
+                            new PickupGesturePreferenceController(context, "gesture_pick_up");
+                    return controller.isAvailable();
+                }
+            };
 }
 // LINT.ThenChange(PickupGestureApiScreen.kt)
