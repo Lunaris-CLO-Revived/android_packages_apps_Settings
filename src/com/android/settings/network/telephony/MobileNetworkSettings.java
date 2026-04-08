@@ -100,6 +100,7 @@ import com.android.settings.SettingsActivity;
 import com.android.settings.Utils;
 import com.android.settings.datausage.BillingCyclePreferenceController;
 import com.android.settings.datausage.DataUsageSummaryPreferenceController;
+import com.android.settings.network.AllowedNetworkTypesListener;
 import com.android.settings.network.CarrierWifiTogglePreferenceController;
 import com.android.settings.network.MobileNetworkRepository;
 import com.android.settings.network.SubscriptionUtil;
@@ -189,6 +190,7 @@ public class MobileNetworkSettings extends AbstractMobileNetworkSettings impleme
 // QTI_END: 2024-02-02: Telephony: Update C_IWLAN warning dialog showing criteria
     private static final String KEY_FORCE_LTE_CA = "force_lte_ca";
     private SwitchPreferenceCompat mForceLteCAPreference;
+    private AllowedNetworkTypesListener mAllowedNetworkTypesListener;
 
 // QTI_BEGIN: 2023-02-13: Telephony: Show C_IWLAN-related warning dialogs
     private static TelephonyManager mTelephonyManager;
@@ -569,6 +571,7 @@ public class MobileNetworkSettings extends AbstractMobileNetworkSettings impleme
         public void onReceive(Context context, Intent intent) {
             if (intent.getAction().equals(CarrierConfigManager.ACTION_CARRIER_CONFIG_CHANGED)) {
                 redrawPreferenceControllers();
+                updateForceLteCAState();
             }
         }
     };
@@ -873,16 +876,18 @@ public class MobileNetworkSettings extends AbstractMobileNetworkSettings impleme
         super.onCreate(icicle);
 
         mForceLteCAPreference = findPreference(KEY_FORCE_LTE_CA);
-        mForceLteCAPreference.setOnPreferenceChangeListener((preference, newValue) -> {
-            boolean enabled = (Boolean) newValue;
-            int phoneId = SubscriptionManager.getPhoneId(mSubId);
-            Settings.Global.putInt(
-                getContext().getContentResolver(),
-                Settings.Global.FORCE_LTE_CA + "_" + phoneId,
-                enabled ? 1 : 0
-            );
-            return true;
-        });
+        if (mForceLteCAPreference != null) {
+            mForceLteCAPreference.setOnPreferenceChangeListener((preference, newValue) -> {
+                boolean enabled = (Boolean) newValue;
+                int phoneId = SubscriptionManager.getPhoneId(mSubId);
+                Settings.Global.putInt(
+                        getContext().getContentResolver(),
+                        Settings.Global.FORCE_LTE_CA + "_" + phoneId,
+                        enabled ? 1 : 0
+                );
+                return true;
+            });
+        }
 
         if (isUiRestricted()) {
             Log.d(LOG_TAG, "Mobile network page is disallowed.");
@@ -910,6 +915,8 @@ public class MobileNetworkSettings extends AbstractMobileNetworkSettings impleme
         sExtTelephonyManager.connectService(mExtTelServiceCallback);
         sInstanceCounter++;
 // QTI_END: 2024-03-25: Android_UI: Change ext telephony service connection location.
+        mAllowedNetworkTypesListener = new AllowedNetworkTypesListener(context.getMainExecutor());
+        mAllowedNetworkTypesListener.setAllowedNetworkTypesListener(this::updateForceLteCAState);
 
         session.close();
 
@@ -944,6 +951,10 @@ public class MobileNetworkSettings extends AbstractMobileNetworkSettings impleme
 // QTI_END: 2020-01-26: Telephony: Add support for primary card and subsidy lock
         mMobileNetworkRepository.addRegister(this, this, mSubId);
         mMobileNetworkRepository.updateEntity();
+        if (mAllowedNetworkTypesListener != null
+                && SubscriptionManager.isValidSubscriptionId(mSubId)) {
+            mAllowedNetworkTypesListener.register(getContext(), mSubId);
+        }
 
         updateForceLteCAState();
 
@@ -971,6 +982,8 @@ public class MobileNetworkSettings extends AbstractMobileNetworkSettings impleme
                     Settings.Global.FORCE_LTE_CA + "_" + phoneId,
                     0) == 1;
             mForceLteCAPreference.setChecked(enabled);
+            mForceLteCAPreference.setEnabled(
+                    MobileNetworkUtils.isLteOrAboveAllowedNetworkTypes(mTelephonyManager));
         }
     }
     private void onSubscriptionDetailChanged() {
@@ -990,6 +1003,10 @@ public class MobileNetworkSettings extends AbstractMobileNetworkSettings impleme
     @Override
     public void onPause() {
         mMobileNetworkRepository.removeRegister(this);
+        if (mAllowedNetworkTypesListener != null
+                && SubscriptionManager.isValidSubscriptionId(mSubId)) {
+            mAllowedNetworkTypesListener.unregister(getContext(), mSubId);
+        }
         getContext().unregisterReceiver(mBrocastReceiver);
         super.onPause();
 // QTI_BEGIN: 2024-06-07: Telephony: Fix mobile network setting preferences display issue
