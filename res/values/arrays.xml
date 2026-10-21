@@ -127,6 +127,29 @@
 <!-- QTI_END: 2020-04-17: Telephony: Redesign the user controlled PLMN feature-->
     </string-array>
 
+    <!-- Lock screen display timeout. Values are in milliseconds. -->
+    <string-array name="lockscreen_display_timeout_entries">
+        <item>@string/lockscreen_display_timeout_10s</item>
+        <item>@string/lockscreen_display_timeout_15s</item>
+        <item>@string/lockscreen_display_timeout_30s</item>
+        <item>@string/lockscreen_display_timeout_1m</item>
+        <item>@string/lockscreen_display_timeout_2m</item>
+        <item>@string/lockscreen_display_timeout_5m</item>
+        <item>@string/lockscreen_display_timeout_10m</item>
+        <item>@string/lockscreen_display_timeout_30m</item>
+    </string-array>
+
+    <string-array name="lockscreen_display_timeout_values" translatable="false">
+        <item>10000</item>
+        <item>15000</item>
+        <item>30000</item>
+        <item>60000</item>
+        <item>120000</item>
+        <item>300000</item>
+        <item>600000</item>
+        <item>1800000</item>
+    </string-array>
+
     <!-- Dark theme scheduling preferences  [CHAR LIMIT=NONE] -->
 <!-- QTI_BEGIN: 2018-02-20: Telephony: Add iccid as a type for mvno data-->
 <!-- QTI_END: 2018-02-20: Telephony: Add iccid as a type for mvno data-->
