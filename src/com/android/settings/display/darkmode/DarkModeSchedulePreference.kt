@@ -41,6 +41,7 @@ class DarkModeSchedulePreference(
     val isUiOnly: Boolean,
     private val scheduleStorage: DarkModeScheduleStorage = DarkModeScheduleStorage(context),
     private val bedtimeSettings: BedtimeSettings = BedtimeSettings(context),
+    private val hasLightSensor: Boolean = DarkModeScheduleOptions.hasLightSensor(context),
 ) :
     PersistentPreference<String>,
     DiscreteStringValue,
@@ -62,19 +63,12 @@ class DarkModeSchedulePreference(
 
     override val values: Int
         get() =
-            if (bedtimeSettings.getBedtimeSettingsIntent() != null) {
-                R.array.dark_ui_scheduler_with_bedtime_preference_titles
-            } else {
-                R.array.dark_ui_scheduler_preference_titles
-            }
+            DarkModeScheduleOptions.titlesResource(
+                hasLightSensor, bedtimeSettings.getBedtimeSettingsIntent() != null
+            )
 
     override val valuesDescription: Int
-        get() =
-            if (bedtimeSettings.getBedtimeSettingsIntent() != null) {
-                R.array.dark_ui_scheduler_with_bedtime_preference_titles
-            } else {
-                R.array.dark_ui_scheduler_preference_titles
-            }
+        get() = values
 
     override val valueType: Class<String>
         get() = String::class.javaObjectType
@@ -131,6 +125,10 @@ class DarkModeSchedulePreference(
 
             if (locationManager?.lastLocation == null) {
                 TwilightLocationDialog.showLocationPending(context)
+                return false
+            }
+        } else if (newValue == context.getString(R.string.dark_ui_auto_mode_ambient)) {
+            if (!hasLightSensor) {
                 return false
             }
         }

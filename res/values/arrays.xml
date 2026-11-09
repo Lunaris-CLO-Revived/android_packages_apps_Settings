@@ -216,6 +216,22 @@
 <!-- QTI_END: 2020-04-17: Telephony: Redesign the user controlled PLMN feature-->
     </string-array>
 
+    <!-- Only used when a physical light sensor is present. -->
+    <string-array name="dark_ui_scheduler_with_ambient_preference_titles">
+        <item>@string/dark_ui_auto_mode_never</item>
+        <item>@string/dark_ui_auto_mode_custom</item>
+        <item>@string/dark_ui_auto_mode_auto</item>
+        <item>@string/dark_ui_auto_mode_ambient</item>
+    </string-array>
+
+    <string-array name="dark_ui_scheduler_with_bedtime_ambient_preference_titles">
+        <item>@string/dark_ui_auto_mode_never</item>
+        <item>@string/dark_ui_auto_mode_custom</item>
+        <item>@string/dark_ui_auto_mode_auto</item>
+        <item>@string/dark_ui_auto_mode_custom_bedtime</item>
+        <item>@string/dark_ui_auto_mode_ambient</item>
+    </string-array>
+
     <!-- Security settings.  The delay after screen is turned off until device locks.
          These are shown in a list dialog. -->
 <!-- QTI_BEGIN: 2018-02-20: Telephony: Add iccid as a type for mvno data-->
