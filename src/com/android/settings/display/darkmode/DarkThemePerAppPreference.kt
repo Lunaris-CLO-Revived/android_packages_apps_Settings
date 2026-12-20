@@ -5,6 +5,10 @@
 
 package com.android.settings.display.darkmode
 
+import com.android.settingslib.metadata.UI_ONLY_PREFERENCE
+
+import com.android.settingslib.metadata.preferencesapi.preconditions.PreconditionStability
+
 import android.content.Context
 import android.view.accessibility.Flags
 import androidx.preference.Preference
@@ -16,6 +20,14 @@ import com.android.settingslib.preference.PreferenceBinding
 class DarkThemePerAppPreference(
     private val modeStorage: DarkThemeModeStorage,
 ) : PreferenceMetadata, PreferenceBinding, PreferenceAvailabilityProvider {
+
+    override val purpose: Int
+        get() = 0
+
+    override val availabilityDescription = UI_ONLY_PREFERENCE
+
+    override fun getAvailabilityStability() = PreconditionStability.STABLE_UNTIL_APK_UPDATE
+
 
     override val key: String
         get() = KEY

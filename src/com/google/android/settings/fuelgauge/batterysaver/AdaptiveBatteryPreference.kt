@@ -1,5 +1,9 @@
 package com.google.android.settings.fuelgauge.batterysaver
 
+import com.android.settingslib.metadata.UI_ONLY_PREFERENCE
+
+import com.android.settingslib.metadata.preferencesapi.preconditions.PreconditionStability
+
 import android.app.settings.SettingsEnums.ACTION_ADAPTIVE_BATTERY
 import android.content.Context
 import com.android.settings.metrics.PreferenceActionMetricsProvider
@@ -19,6 +23,16 @@ class AdaptiveBatteryPreference(
     MainSwitchPreferenceBinding,
     PreferenceActionMetricsProvider,
     PreferenceAvailabilityProvider {
+
+    override val purpose: Int
+        get() = 0
+
+    override val supportsWrite: Boolean = true
+
+    override val availabilityDescription = UI_ONLY_PREFERENCE
+
+    override fun getAvailabilityStability() = PreconditionStability.UNSTABLE
+
 
     companion object {
         fun getAdaptiveBatteryDataStore(context: Context): KeyValueStore {

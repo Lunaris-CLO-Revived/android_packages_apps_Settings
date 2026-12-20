@@ -1,5 +1,9 @@
 package com.google.android.settings.fuelgauge.batterysaver
 
+import com.android.settingslib.metadata.UI_ONLY_PREFERENCE
+
+import com.android.settingslib.metadata.preferencesapi.preconditions.PreconditionStability
+
 import android.app.Activity
 import android.content.Context
 import androidx.preference.Preference
@@ -16,6 +20,14 @@ class AdaptiveBatteryExpandPreferenceGroup :
     PreferenceBinding,
     PreferenceAvailabilityProvider,
     PreferenceLifecycleProvider {
+
+    override val purpose: Int
+        get() = 0
+
+    override val availabilityDescription = UI_ONLY_PREFERENCE
+
+    override fun getAvailabilityStability() = PreconditionStability.UNSTABLE
+
 
     override val key: String
         get() = "battery_saver_expand_entry"

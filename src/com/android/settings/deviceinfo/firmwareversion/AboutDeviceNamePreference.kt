@@ -16,6 +16,10 @@
 
 package com.android.settings.deviceinfo.firmwareversion
 
+import com.android.settingslib.metadata.UI_ONLY_PREFERENCE
+
+import com.android.settingslib.metadata.preferencesapi.preconditions.PreconditionStability
+
 import android.content.Context
 import android.os.Build
 import android.os.SystemProperties
@@ -31,6 +35,14 @@ class AboutDeviceNamePreference :
     PreferenceSummaryProvider,
     PreferenceAvailabilityProvider,
     PreferenceBinding {
+
+    override val purpose: Int
+        get() = 0
+
+    override val availabilityDescription = UI_ONLY_PREFERENCE
+
+    override fun getAvailabilityStability() = PreconditionStability.STABLE_UNTIL_APK_UPDATE
+
 
     override val key: String
         get() = "about_device_name"
