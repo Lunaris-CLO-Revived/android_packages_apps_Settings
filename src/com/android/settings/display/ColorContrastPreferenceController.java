@@ -25,18 +25,17 @@ public class ColorContrastPreferenceController extends BasePreferenceController 
 
     @Override
     public int getAvailabilityStatus() {
-        return ColorDisplayManager.isColorTransformAccelerated(mContext)
-                ? AVAILABLE : UNSUPPORTED_ON_DEVICE;
+        return UNSUPPORTED_ON_DEVICE;
     }
 
     @Override
     public boolean onPreferenceChange(Preference preference, Object newValue) {
-        return mColorDisplayManager.setColorContrast((int) newValue);
+        return false;
     }
 
     @Override
     public void updateState(Preference preference) {
-        ((CustomSeekBarPreference) preference).setValue(mColorDisplayManager.getColorContrast());
+        ((CustomSeekBarPreference) preference).setValue(0);
     }
 
     @Override

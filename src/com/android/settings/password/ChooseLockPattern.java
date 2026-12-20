@@ -862,7 +862,7 @@ public class ChooseLockPattern extends SettingsActivity {
             }
 
             if (mInputPattern != null && !mInputPattern.isEmpty()) {
-                byte[] patternBytes = LockPatternUtils.patternToByteArray(mInputPattern);
+                byte[] patternBytes = LockPatternUtils.patternToByteArray(mInputPattern, LockPatternUtils.PATTERN_SIZE_DEFAULT);
                 if (patternBytes != null) {
                     outState.putString(KEY_INPUT_PATTERN, new String(patternBytes));
                 }

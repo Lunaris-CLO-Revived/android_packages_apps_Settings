@@ -343,7 +343,7 @@ public class BatteryChartPreferenceController extends AbstractPreferenceControll
             }
         });
         if (mOnSelectedIndexUpdatedListener != null) {
-            mOnSelectedIndexUpdatedListener.onSelectedIndexUpdated();
+            mOnSelectedIndexUpdatedListener.onSelectedIndexUpdated(SlotUpdateSource.HIGHLIGHT_SLOT);
         }
     }
 
@@ -374,7 +374,7 @@ public class BatteryChartPreferenceController extends AbstractPreferenceControll
         mHourlyChartIndex = hourlyIndex;
         updateGraphSelection();
         if (mOnSelectedIndexUpdatedListener != null) {
-            mOnSelectedIndexUpdatedListener.onSelectedIndexUpdated();
+            mOnSelectedIndexUpdatedListener.onSelectedIndexUpdated(SlotUpdateSource.DATA_UPDATE_REFRESH);
         }
     }
 
