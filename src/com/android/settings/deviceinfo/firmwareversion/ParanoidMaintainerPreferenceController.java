@@ -39,8 +39,9 @@ public class ParanoidMaintainerPreferenceController extends BasePreferenceContro
     }
 
     public CharSequence getSummary() {
-        String rom = SystemProperties.get(ROM_PROPERTY,
-                this.mContext.getString(R.string.device_info_default));
-        return rom;
+        String rom = SystemProperties.get(ROM_PROPERTY);
+        return TextUtils.isEmpty(rom)
+                ? this.mContext.getString(R.string.device_info_default)
+                : rom;
     }
 }

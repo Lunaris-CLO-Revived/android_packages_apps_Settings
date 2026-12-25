@@ -177,6 +177,7 @@
     <string name="lunaris_battery_type_message">15000 mAh</string>
     <string name="lunaris_screen_message">Cathode Ray Tube 24hz</string>
     <string name="lunaris_build_type">Build Package Type</string>
+    <string name="lunaris_maintainer">Maintainer</string>
 
     <!-- Data Usage Cycle -->
     <string name="billing_cycle_type_title">Mobile data usage cycle type</string>
