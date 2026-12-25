@@ -227,18 +227,20 @@ private fun FlowTrace(
     val slowSpatial = MaterialTheme.motionScheme.slowSpatialSpec<Float>()
     LaunchedEffect(charging) { reveal.animateTo(1f, slowSpatial) }
 
-    val pulse = if (live) {
-        rememberInfiniteTransition(label = "pulse").animateFloat(
-            initialValue = 0.3f,
-            targetValue = 1f,
-            animationSpec = infiniteRepeatable(
-                animation = tween(1200),
-                repeatMode = RepeatMode.Reverse,
-            ),
-            label = "pulseValue",
-        ).value
-    } else {
-        0.5f
+    val pulse = remember { Animatable(0.5f) }
+    LaunchedEffect(live) {
+        if (live) {
+            pulse.snapTo(0.3f)
+            pulse.animateTo(
+                targetValue = 1f,
+                animationSpec = infiniteRepeatable(
+                    animation = tween(1200),
+                    repeatMode = RepeatMode.Reverse,
+                ),
+            )
+        } else {
+            pulse.snapTo(0.5f)
+        }
     }
 
     val linePath = remember { Path() }
@@ -391,7 +393,7 @@ private fun FlowTrace(
                     drawCircle(accent, radius = 6.dp.toPx(), center = Offset(focusX, focusY))
                 } else {
                     drawCircle(
-                        accent.copy(alpha = 0.24f * pulse),
+                        accent.copy(alpha = 0.24f * pulse.value),
                         radius = 12.dp.toPx(),
                         center = Offset(focusX, focusY),
                     )
